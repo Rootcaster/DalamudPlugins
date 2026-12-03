@@ -3,8 +3,8 @@
     "Author": "RootCaster",
     "Name": "AetherGlyph",
     "InternalName": "AetherGlyph",
-    "AssemblyVersion": "1.0.0.0",
-    "Description": "AetherGlyph est un jeu de rôle pour FINAL FANTASY XIV, adapté du Cypher System, qui se joue en jeu avec un seul d20. Ce plugin tient ta fiche et annonce tes jets à ta place.\n\nJOUEUR\n• Fiche de personnage : Voie, Tempérament, Vocation (46 du livre ou sur mesure), Réserves, compétences.\n• Jets d'action, d'attaque et de défense : Difficulté du MJ, facilités à cocher, Effort. Le coût est déduit de tes Réserves et le résultat annoncé dans le canal de ton choix.\n• Code de fiche à partager avec ton MJ.\n\nMAÎTRE DU JEU\n• Scène : une description, puis le jet demandé avec sa Difficulté.\n• Combat : PNJ (PV, Armure, pouvoirs spéciaux, annonces d'attaque) et ordre d'initiative.\n• Fiches des joueurs suivies en direct, notes de séance, rappel des règles.\n\nLe plugin n'écrit dans le chat que lorsque tu cliques sur un bouton, et demande une confirmation avant chaque envoi en /dire.\n\nTOUT EN LOCAL\n• Aucun compte, aucun serveur, aucune inscription : le plugin ne se connecte à rien.\n• Tes fiches, tes notes et tes réglages restent sur ton ordinateur.\n• Le joueur et le MJ s'échangent un simple code de fiche, que le joueur copie et envoie lui-même (par message privé, par exemple). Le MJ le colle dans son plugin.\n• Ensuite, le suivi passe uniquement par ce que chacun écrit dans le chat du jeu.\n\nCommande : /aetherglyph\nCréation de fan gratuite et non officielle, par RootCaster.",
+    "AssemblyVersion": "1.0.0.1",
+    "Description": "AetherGlyph est un jeu de rôle pour FINAL FANTASY XIV, adapté du Cypher System, qui se joue en jeu avec un seul d20. Ce plugin tient ta fiche et annonce tes jets à ta place.\n\nJOUEUR\n• Fiche de personnage : Voie, Tempérament, Vocation (46 du livre ou sur mesure), Réserves, compétences.\n• Jets d'action, d'attaque et de défense : Difficulté du MJ, facilités à cocher, Effort. Le coût est déduit de tes Réserves et le résultat annoncé dans le canal de ton choix.\n• Code de fiche à partager avec ton MJ.\n\nMAÎTRE DU JEU\n• Scène : une description, puis le jet demandé avec sa Difficulté.\n• Combat : PNJ (PV, Armure, pouvoirs spéciaux, annonces d'attaque) et ordre d'initiative.\n• Fiches des joueurs suivies en direct, notes de séance, rappel des règles.\n\nLe plugin n'écrit dans le chat que lorsque tu cliques sur un bouton, et demande une confirmation avant chaque envoi en /dire.\n\nTOUT EN LOCAL\n• Aucun compte, aucun serveur, aucune inscription : le plugin ne se connecte à rien.\n• Tes fiches, tes notes et tes réglages restent sur ton ordinateur.\n• Le joueur et le MJ s'échangent un simple code de fiche, que le joueur copie et envoie lui-même (par message privé, par exemple). Le MJ le colle dans son plugin.\n• Ensuite, le suivi passe uniquement par ce que chacun écrit dans le chat du jeu.\n\nCommande : /aetherglyph\nCréation de fan gratuite et non officielle, par RootCaster. Code écrit avec Claude (Anthropic). Licence MIT.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Rootcaster/AetherGlyph",
     "Tags": [
@@ -26,7 +26,7 @@
     "IsHide": false,
     "IsTestingExclusive": false,
     "DownloadCount": 0,
-    "LastUpdate": 1796066299,
+    "LastUpdate": 1796332074,
     "DownloadLinkInstall": "https://github.com/Rootcaster/AetherGlyph/releases/latest/download/latest.zip",
     "DownloadLinkTesting": "https://github.com/Rootcaster/AetherGlyph/releases/latest/download/latest.zip",
     "DownloadLinkUpdate": "https://github.com/Rootcaster/AetherGlyph/releases/latest/download/latest.zip"
