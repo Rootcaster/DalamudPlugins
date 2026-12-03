@@ -1,0 +1,38 @@
+# Reconstruit repo.json toutes les heures, et à la demande (onglet Actions, « Run workflow »).
+name: Mettre à jour le dépôt
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["plugins.txt", "generer.py"]
+
+permissions:
+  contents: write
+
+concurrency: maj
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Générer repo.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 generer.py
+
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          if git diff --quiet -- repo.json; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo.json
+          git commit -m "Mise à jour de repo.json"
+          git push

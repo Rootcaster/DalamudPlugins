@@ -1,0 +1,4 @@
+# Un plugin par ligne : propriétaire/dépôt sur GitHub.
+# Chaque dépôt doit publier une Release contenant latest.zip (l'archive produite par Dalamud.NET.Sdk).
+Rootcaster/AetherGlyph
+Rootcaster/EntreChat
