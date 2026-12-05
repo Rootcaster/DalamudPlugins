@@ -25,10 +25,8 @@ def ouvrir(url):
     return urllib.request.urlopen(requete, timeout=60)
 
 
-def entree(depot):
-    with ouvrir(f"https://api.github.com/repos/{depot}/releases/latest") as r:
-        release = json.load(r)
-    lien = f"https://github.com/{depot}/releases/latest/download/latest.zip"
+def lire_manifeste(lien):
+    """Télécharge un latest.zip et rend le manifeste de plugin qu'il contient."""
     with ouvrir(lien) as r:
         archive = zipfile.ZipFile(io.BytesIO(r.read()))
     manifeste = None
@@ -41,6 +39,35 @@ def entree(depot):
             break
     if manifeste is None:
         raise ValueError("pas de manifeste de plugin dans latest.zip")
+    return manifeste
+
+
+def numero(version):
+    return tuple(int(x) for x in str(version).split("."))
+
+
+def version_de_test(depot, stable):
+    """Lien et manifeste de la pré-release la plus récente, si elle est plus récente que la version normale."""
+    with ouvrir(f"https://api.github.com/repos/{depot}/releases?per_page=20") as r:
+        releases = json.load(r)
+    for release in releases:  # de la plus récente à la plus ancienne
+        if release.get("draft") or not release.get("prerelease"):
+            continue
+        lien = next((a["browser_download_url"] for a in release.get("assets", []) if a["name"] == "latest.zip"), None)
+        if lien is None:
+            continue
+        manifeste = lire_manifeste(lien)
+        if numero(manifeste["AssemblyVersion"]) > numero(stable):
+            return lien, manifeste
+        return None
+    return None
+
+
+def entree(depot):
+    with ouvrir(f"https://api.github.com/repos/{depot}/releases/latest") as r:
+        release = json.load(r)
+    lien = f"https://github.com/{depot}/releases/latest/download/latest.zip"
+    manifeste = lire_manifeste(lien)
     publie = datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
     manifeste.setdefault("RepoUrl", f"https://github.com/{depot}")
     manifeste.update(
@@ -52,6 +79,18 @@ def entree(depot):
         DownloadLinkTesting=lien,
         DownloadLinkUpdate=lien,
     )
+    # Version de test : Dalamud ne la propose qu'à ceux qui activent les versions de test du plugin.
+    try:
+        test = version_de_test(depot, manifeste["AssemblyVersion"])
+    except Exception as e:  # la version normale ne doit pas dépendre de la version de test
+        print(f"{depot} : version de test illisible ({e})", file=sys.stderr)
+        test = None
+    if test:
+        lien_test, manifeste_test = test
+        manifeste["TestingAssemblyVersion"] = manifeste_test["AssemblyVersion"]
+        manifeste["DownloadLinkTesting"] = lien_test
+        if "DalamudApiLevel" in manifeste_test:
+            manifeste["TestingDalamudApiLevel"] = manifeste_test["DalamudApiLevel"]
     return manifeste
 
 
@@ -65,7 +104,7 @@ def main():
     for depot in depots:
         try:
             p = entree(depot)
-            print(f"{depot} : {p['Name']} {p['AssemblyVersion']}")
+            print(f"{depot} : {p['Name']} {p['AssemblyVersion']}" + (f" (test : {p['TestingAssemblyVersion']})" if "TestingAssemblyVersion" in p else ""))
         except Exception as e:  # un plugin en panne ne doit pas faire disparaître les autres
             echecs += 1
             p = anciens.get(f"https://github.com/{depot}".lower())

@@ -60,7 +60,9 @@
     "DownloadCount": 0,
     "LastUpdate": 1796462662,
     "DownloadLinkInstall": "https://github.com/Rootcaster/EntreChat/releases/latest/download/latest.zip",
-    "DownloadLinkTesting": "https://github.com/Rootcaster/EntreChat/releases/latest/download/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/Rootcaster/EntreChat/releases/latest/download/latest.zip"
+    "DownloadLinkTesting": "https://github.com/Rootcaster/EntreChat/releases/download/v0.5.0.0-test/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Rootcaster/EntreChat/releases/latest/download/latest.zip",
+    "TestingAssemblyVersion": "0.5.0.0",
+    "TestingDalamudApiLevel": 15
   }
 ]

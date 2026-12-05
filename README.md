@@ -26,6 +26,10 @@ plugins ci-dessous apparaissent dans l'installateur, avec leurs mises à jour.
 `repo.json` n'est pas écrit à la main. Toutes les heures, une action GitHub lit `plugins.txt`,
 télécharge la dernière Release de chaque plugin et reconstruit le fichier avec `generer.py`.
 
+Si un plugin a une pré-release GitHub plus récente que sa version normale, elle est proposée comme
+**version de test** : Dalamud ne l'installe que chez ceux qui activent les versions de test de ce
+plugin. Les autres gardent la version normale.
+
 Pour ajouter un plugin : une ligne `propriétaire/dépôt` dans `plugins.txt`, et une ligne dans le
 tableau ci-dessus. Le dépôt du plugin doit publier une Release contenant `latest.zip`.
 
